@@ -122,7 +122,13 @@ class BmsspCore:
         #################################
         self.is_pivot_seen_set = FastSet(len(graph))
 
-        self.find_pivots_temp_frontier_set = FastSet(len(graph))
+        # One temp frontier (W) set per recursion depth: the W returned by
+        # find_pivots at depth l is read again by recursive_bmssp (Step 22) only
+        # after deeper levels have called find_pivots themselves, so it must not
+        # share a pooled set with them.
+        self.find_pivots_temp_frontier_sets = [
+            FastSet(len(graph)) for _ in range(self.max_recursion_depth)
+        ]
         self.find_pivots_frontier_set_a = FastSet(len(graph))
         self.find_pivots_frontier_set_b = FastSet(len(graph))
         self.find_pivots_forest_dict = FastDict(len(graph))
@@ -183,7 +189,10 @@ class BmsspCore:
         return False
 
     def find_pivots(
-        self, upper_bound: int | float, frontier: set[int]
+        self,
+        upper_bound: int | float,
+        frontier: set[int],
+        recursion_depth: int,
     ) -> tuple[set[int], set[int]]:
         """
         Function:
@@ -198,6 +207,10 @@ class BmsspCore:
         - frontier:
             - Type: set[int]
             - What: Set of vertices (S)
+        - recursion_depth:
+            - Type: int
+            - What: The recursion depth (l) of the calling recursive_bmssp, used to
+              select the temp_frontier set reserved for that depth
 
         Optional Arguments:
 
@@ -212,7 +225,9 @@ class BmsspCore:
             - Type: Set[int]
             - What: Return a new frontier set of vertices within the upper_bound
         """
-        temp_frontier = self.find_pivots_temp_frontier_set(frontier)
+        temp_frontier = self.find_pivots_temp_frontier_sets[
+            recursion_depth - 1
+        ](frontier)
         # Swap between two fast sets to properly re alias without copy overhead.
         prev_frontier = self.find_pivots_frontier_set_a(frontier)
         curr_frontier = self.find_pivots_frontier_set_b
@@ -407,7 +422,9 @@ class BmsspCore:
             return new_upper_bound, new_frontier
 
         # Step 4: Find pivots and temporary frontier
-        pivots, temp_frontier = self.find_pivots(upper_bound, frontier)
+        pivots, temp_frontier = self.find_pivots(
+            upper_bound, frontier, recursion_depth
+        )
 
         # Step 5–6: initialize data_struct with pivots
         # subset_size = 2^((l-1) * t)
