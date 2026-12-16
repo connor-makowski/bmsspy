@@ -257,8 +257,8 @@ uv sync --extra dev --reinstall
 | `uv run pytest` | Run all unit tests in the current virtual environment |
 | `uv run pytest -v` | Run tests with verbose output |
 | `uv run pytest test/01_bmssp.py` | Run a specific test file |
-| `uv run nox` | Run test matrix across Python 3.11, 3.12, 3.13, 3.14, and PyPy (both C++ and pure-Python) |
-| `uv run nox -s tests-3.14` | Run tests on a specific Python version |
+| `uv run nox` | Run test matrix across Python 3.11, 3.12, 3.13, 3.14, 3.15, and PyPy (both C++ and pure-Python) |
+| `uv run nox -s tests-3.15` | Run tests on a specific Python version |
 | `uv run python utils/prettify.py` | Format code using autoflake and black |
 
 ### Making Changes
