@@ -60,7 +60,7 @@
 <footer>
 <select id="version-selector">
     <option value="latest">latest</option>
-        <option value="2.4.0">2.4.0</option>
+        <option value="2.4.1">2.4.1</option>
         <option value="2.3.0">2.3.0</option>
         <option value="2.2.2">2.2.2</option>
         <option value="2.1.1">2.1.1</option>
@@ -358,7 +358,7 @@
 </span><span id="L-244"><a href="#L-244"><span class="linenos">244</span></a>    <span class="n">cd_original_graph_len</span> <span class="o">=</span> <span class="n">constant_degree_dict</span><span class="p">[</span><span class="s2">&quot;original_graph_len&quot;</span><span class="p">]</span>
 </span><span id="L-245"><a href="#L-245"><span class="linenos">245</span></a>
 </span><span id="L-246"><a href="#L-246"><span class="linenos">246</span></a>    <span class="c1"># Necessary to prevent 0 weight loops to other nodes from breaking 1 dimensional predecessor array</span>
-</span><span id="L-247"><a href="#L-247"><span class="linenos">247</span></a>    <span class="c1"># conversion to the original graph. </span>
+</span><span id="L-247"><a href="#L-247"><span class="linenos">247</span></a>    <span class="c1"># conversion to the original graph.</span>
 </span><span id="L-248"><a href="#L-248"><span class="linenos">248</span></a>    <span class="n">min_dist</span> <span class="o">=</span> <span class="p">[</span><span class="n">inf</span><span class="p">]</span> <span class="o">*</span> <span class="n">cd_original_graph_len</span>
 </span><span id="L-249"><a href="#L-249"><span class="linenos">249</span></a>    <span class="k">for</span> <span class="n">cd_idx</span><span class="p">,</span> <span class="n">orig_idx</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">cd_idx_map</span><span class="p">):</span>
 </span><span id="L-250"><a href="#L-250"><span class="linenos">250</span></a>        <span class="k">if</span> <span class="n">distance_matrix</span><span class="p">[</span><span class="n">cd_idx</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">min_dist</span><span class="p">[</span><span class="n">orig_idx</span><span class="p">]:</span>
@@ -395,19 +395,20 @@
 </span><span id="L-281"><a href="#L-281"><span class="linenos">281</span></a><span class="sd">    &quot;&quot;&quot;</span>
 </span><span id="L-282"><a href="#L-282"><span class="linenos">282</span></a>    <span class="k">try</span><span class="p">:</span>
 </span><span id="L-283"><a href="#L-283"><span class="linenos">283</span></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">bmsspy.cpp</span><span class="w"> </span><span class="kn">import</span> <span class="n">BmsspC</span>  <span class="c1"># noqa: F401</span>
-</span><span id="L-284"><a href="#L-284"><span class="linenos">284</span></a>        <span class="k">return</span> <span class="kc">True</span>
-</span><span id="L-285"><a href="#L-285"><span class="linenos">285</span></a>    <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
-</span><span id="L-286"><a href="#L-286"><span class="linenos">286</span></a>        <span class="k">return</span> <span class="kc">False</span>
-</span><span id="L-287"><a href="#L-287"><span class="linenos">287</span></a>
+</span><span id="L-284"><a href="#L-284"><span class="linenos">284</span></a>
+</span><span id="L-285"><a href="#L-285"><span class="linenos">285</span></a>        <span class="k">return</span> <span class="kc">True</span>
+</span><span id="L-286"><a href="#L-286"><span class="linenos">286</span></a>    <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+</span><span id="L-287"><a href="#L-287"><span class="linenos">287</span></a>        <span class="k">return</span> <span class="kc">False</span>
 </span><span id="L-288"><a href="#L-288"><span class="linenos">288</span></a>
-</span><span id="L-289"><a href="#L-289"><span class="linenos">289</span></a><span class="k">def</span><span class="w"> </span><span class="nf">cpp_check</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="L-290"><a href="#L-290"><span class="linenos">290</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-</span><span id="L-291"><a href="#L-291"><span class="linenos">291</span></a><span class="sd">    Print whether C++ acceleration or pure Python implementation is being used.</span>
-</span><span id="L-292"><a href="#L-292"><span class="linenos">292</span></a><span class="sd">    &quot;&quot;&quot;</span>
-</span><span id="L-293"><a href="#L-293"><span class="linenos">293</span></a>    <span class="k">if</span> <span class="n">has_cpp</span><span class="p">():</span>
-</span><span id="L-294"><a href="#L-294"><span class="linenos">294</span></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Using C++ &amp; Python implementation of bmsspy.&quot;</span><span class="p">)</span>
-</span><span id="L-295"><a href="#L-295"><span class="linenos">295</span></a>    <span class="k">else</span><span class="p">:</span>
-</span><span id="L-296"><a href="#L-296"><span class="linenos">296</span></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Using Pure Python implementation of bmsspy.&quot;</span><span class="p">)</span>
+</span><span id="L-289"><a href="#L-289"><span class="linenos">289</span></a>
+</span><span id="L-290"><a href="#L-290"><span class="linenos">290</span></a><span class="k">def</span><span class="w"> </span><span class="nf">cpp_check</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="L-291"><a href="#L-291"><span class="linenos">291</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span id="L-292"><a href="#L-292"><span class="linenos">292</span></a><span class="sd">    Print whether C++ acceleration or pure Python implementation is being used.</span>
+</span><span id="L-293"><a href="#L-293"><span class="linenos">293</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="L-294"><a href="#L-294"><span class="linenos">294</span></a>    <span class="k">if</span> <span class="n">has_cpp</span><span class="p">():</span>
+</span><span id="L-295"><a href="#L-295"><span class="linenos">295</span></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Using C++ &amp; Python implementation of bmsspy.&quot;</span><span class="p">)</span>
+</span><span id="L-296"><a href="#L-296"><span class="linenos">296</span></a>    <span class="k">else</span><span class="p">:</span>
+</span><span id="L-297"><a href="#L-297"><span class="linenos">297</span></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Using Pure Python implementation of bmsspy.&quot;</span><span class="p">)</span>
 </span></pre></div>
 
 
@@ -822,7 +823,7 @@
 </span><span id="convert_from_constant_degree-245"><a href="#convert_from_constant_degree-245"><span class="linenos">245</span></a>    <span class="n">cd_original_graph_len</span> <span class="o">=</span> <span class="n">constant_degree_dict</span><span class="p">[</span><span class="s2">&quot;original_graph_len&quot;</span><span class="p">]</span>
 </span><span id="convert_from_constant_degree-246"><a href="#convert_from_constant_degree-246"><span class="linenos">246</span></a>
 </span><span id="convert_from_constant_degree-247"><a href="#convert_from_constant_degree-247"><span class="linenos">247</span></a>    <span class="c1"># Necessary to prevent 0 weight loops to other nodes from breaking 1 dimensional predecessor array</span>
-</span><span id="convert_from_constant_degree-248"><a href="#convert_from_constant_degree-248"><span class="linenos">248</span></a>    <span class="c1"># conversion to the original graph. </span>
+</span><span id="convert_from_constant_degree-248"><a href="#convert_from_constant_degree-248"><span class="linenos">248</span></a>    <span class="c1"># conversion to the original graph.</span>
 </span><span id="convert_from_constant_degree-249"><a href="#convert_from_constant_degree-249"><span class="linenos">249</span></a>    <span class="n">min_dist</span> <span class="o">=</span> <span class="p">[</span><span class="n">inf</span><span class="p">]</span> <span class="o">*</span> <span class="n">cd_original_graph_len</span>
 </span><span id="convert_from_constant_degree-250"><a href="#convert_from_constant_degree-250"><span class="linenos">250</span></a>    <span class="k">for</span> <span class="n">cd_idx</span><span class="p">,</span> <span class="n">orig_idx</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">cd_idx_map</span><span class="p">):</span>
 </span><span id="convert_from_constant_degree-251"><a href="#convert_from_constant_degree-251"><span class="linenos">251</span></a>        <span class="k">if</span> <span class="n">distance_matrix</span><span class="p">[</span><span class="n">cd_idx</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">min_dist</span><span class="p">[</span><span class="n">orig_idx</span><span class="p">]:</span>
@@ -894,9 +895,10 @@
 </span><span id="has_cpp-282"><a href="#has_cpp-282"><span class="linenos">282</span></a><span class="sd">    &quot;&quot;&quot;</span>
 </span><span id="has_cpp-283"><a href="#has_cpp-283"><span class="linenos">283</span></a>    <span class="k">try</span><span class="p">:</span>
 </span><span id="has_cpp-284"><a href="#has_cpp-284"><span class="linenos">284</span></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">bmsspy.cpp</span><span class="w"> </span><span class="kn">import</span> <span class="n">BmsspC</span>  <span class="c1"># noqa: F401</span>
-</span><span id="has_cpp-285"><a href="#has_cpp-285"><span class="linenos">285</span></a>        <span class="k">return</span> <span class="kc">True</span>
-</span><span id="has_cpp-286"><a href="#has_cpp-286"><span class="linenos">286</span></a>    <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
-</span><span id="has_cpp-287"><a href="#has_cpp-287"><span class="linenos">287</span></a>        <span class="k">return</span> <span class="kc">False</span>
+</span><span id="has_cpp-285"><a href="#has_cpp-285"><span class="linenos">285</span></a>
+</span><span id="has_cpp-286"><a href="#has_cpp-286"><span class="linenos">286</span></a>        <span class="k">return</span> <span class="kc">True</span>
+</span><span id="has_cpp-287"><a href="#has_cpp-287"><span class="linenos">287</span></a>    <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+</span><span id="has_cpp-288"><a href="#has_cpp-288"><span class="linenos">288</span></a>        <span class="k">return</span> <span class="kc">False</span>
 </span></pre></div>
 
 
@@ -916,14 +918,14 @@
 
     </div>
     <a class="headerlink" href="#cpp_check"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="cpp_check-290"><a href="#cpp_check-290"><span class="linenos">290</span></a><span class="k">def</span><span class="w"> </span><span class="nf">cpp_check</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="cpp_check-291"><a href="#cpp_check-291"><span class="linenos">291</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-</span><span id="cpp_check-292"><a href="#cpp_check-292"><span class="linenos">292</span></a><span class="sd">    Print whether C++ acceleration or pure Python implementation is being used.</span>
-</span><span id="cpp_check-293"><a href="#cpp_check-293"><span class="linenos">293</span></a><span class="sd">    &quot;&quot;&quot;</span>
-</span><span id="cpp_check-294"><a href="#cpp_check-294"><span class="linenos">294</span></a>    <span class="k">if</span> <span class="n">has_cpp</span><span class="p">():</span>
-</span><span id="cpp_check-295"><a href="#cpp_check-295"><span class="linenos">295</span></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Using C++ &amp; Python implementation of bmsspy.&quot;</span><span class="p">)</span>
-</span><span id="cpp_check-296"><a href="#cpp_check-296"><span class="linenos">296</span></a>    <span class="k">else</span><span class="p">:</span>
-</span><span id="cpp_check-297"><a href="#cpp_check-297"><span class="linenos">297</span></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Using Pure Python implementation of bmsspy.&quot;</span><span class="p">)</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="cpp_check-291"><a href="#cpp_check-291"><span class="linenos">291</span></a><span class="k">def</span><span class="w"> </span><span class="nf">cpp_check</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="cpp_check-292"><a href="#cpp_check-292"><span class="linenos">292</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span id="cpp_check-293"><a href="#cpp_check-293"><span class="linenos">293</span></a><span class="sd">    Print whether C++ acceleration or pure Python implementation is being used.</span>
+</span><span id="cpp_check-294"><a href="#cpp_check-294"><span class="linenos">294</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="cpp_check-295"><a href="#cpp_check-295"><span class="linenos">295</span></a>    <span class="k">if</span> <span class="n">has_cpp</span><span class="p">():</span>
+</span><span id="cpp_check-296"><a href="#cpp_check-296"><span class="linenos">296</span></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Using C++ &amp; Python implementation of bmsspy.&quot;</span><span class="p">)</span>
+</span><span id="cpp_check-297"><a href="#cpp_check-297"><span class="linenos">297</span></a>    <span class="k">else</span><span class="p">:</span>
+</span><span id="cpp_check-298"><a href="#cpp_check-298"><span class="linenos">298</span></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Using Pure Python implementation of bmsspy.&quot;</span><span class="p">)</span>
 </span></pre></div>
 
 
