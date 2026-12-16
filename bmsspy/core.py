@@ -192,7 +192,7 @@ class BmsspCore:
         self,
         upper_bound: int | float,
         frontier: set[int],
-        recursion_depth: int,
+        recursion_depth: int = 1,
     ) -> tuple[set[int], set[int]]:
         """
         Function:
@@ -207,14 +207,14 @@ class BmsspCore:
         - frontier:
             - Type: set[int]
             - What: Set of vertices (S)
-        - recursion_depth:
-            - Type: int
-            - What: The recursion depth (l) of the calling recursive_bmssp, used to
-              select the temp_frontier set reserved for that depth
 
         Optional Arguments:
 
-        - None
+        - recursion_depth:
+            - Type: int
+            - Default: 1
+            - What: The recursion depth (l) of the calling recursive_bmssp, used to
+              select the temp_frontier set reserved for that depth
 
         Returns:
 

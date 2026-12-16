@@ -77,6 +77,18 @@ def test_us_freeway_target_tree_depth():
             )["distance_matrix"]
             assert all(eq(a, b) for a, b in zip(dm, expected)), f"k={k} t={t}"
 
+            if has_cpp():
+                dm_c = BmsspC(
+                    us_freeway_graph, use_constant_degree_graph=False
+                ).solve(
+                    origin_id=1, pivot_relaxation_steps=k, target_tree_depth=t
+                )[
+                    "distance_matrix"
+                ]
+                assert all(
+                    eq(a, b) for a, b in zip(dm_c, expected)
+                ), f"C++ k={k} t={t}"
+
 
 if __name__ == "__main__":
     print("\n===============\nTarget Tree Depth (t) Tests:\n===============")

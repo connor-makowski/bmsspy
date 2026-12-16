@@ -244,7 +244,7 @@ def convert_from_constant_degree(
     cd_original_graph_len = constant_degree_dict["original_graph_len"]
 
     # Necessary to prevent 0 weight loops to other nodes from breaking 1 dimensional predecessor array
-    # conversion to the original graph. 
+    # conversion to the original graph.
     min_dist = [inf] * cd_original_graph_len
     for cd_idx, orig_idx in enumerate(cd_idx_map):
         if distance_matrix[cd_idx] < min_dist[orig_idx]:
@@ -281,6 +281,7 @@ def has_cpp() -> bool:
     """
     try:
         from bmsspy.cpp import BmsspC  # noqa: F401
+
         return True
     except ImportError:
         return False
